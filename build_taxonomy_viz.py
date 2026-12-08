@@ -272,8 +272,10 @@ main {{ padding: 16px 24px 40px; }}
 .legend {{ font-size: 12px; color: #5a4e40; margin: 0 0 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }}
 .note {{ font-size: 12px; color: #5a4e40; margin-top: 12px; line-height: 1.5; }}
 a {{ color: #0b5394; }}
+.back {{ font-size: 13px; margin-bottom: 6px; }}
 </style></head><body>
 <header>
+<div class="back"><a href="../index.html">&larr; Front page</a></div>
 <h1>Taxonomic tree: {html.escape(sample)}</h1>
 <div class="meta">{meta}</div>
 </header>
