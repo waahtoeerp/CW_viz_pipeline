@@ -1,0 +1,9 @@
+{
+  "sample": "CT600-007R0005",
+  "total_reads": 2000,
+  "assigned_reads": 1179,
+  "unassigned_reads": 821,
+  "min_bitscore": 50.0,
+  "max_evalue": 0.01,
+  "top_percent": 10.0
+}

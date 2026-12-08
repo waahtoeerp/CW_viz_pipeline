@@ -1,0 +1,223 @@
+taxid	name	rank	parent	direct	cumulative	pct_of_reads
+1	root	no rank	1	2	1210	60.500
+131567	cellular organisms	cellular root	1	13	1207	60.350
+2	Bacteria	domain	131567	136	1193	59.650
+3379134	Pseudomonadati	kingdom	2	79	908	45.400
+1224	Pseudomonadota	phylum	3379134	275	758	37.900
+28211	Alphaproteobacteria	class	1224	104	403	20.150
+1783272	Bacillati	kingdom	2	3	148	7.400
+201174	Actinomycetota	phylum	1783272	70	141	7.050
+356	Hyphomicrobiales	order	28211	26	104	5.200
+1241326	Rhizomicrobium	genus	1921568	0	81	4.050
+1921567	Micropepsales	order	28211	0	81	4.050
+1921568	Micropepsaceae	family	1921567	0	81	4.050
+1978228	Rhizomicrobium sp.	species	2649895	81	81	4.050
+2649895	unclassified Rhizomicrobium	no rank	1241326	0	81	4.050
+1236	Gammaproteobacteria	class	1224	5	69	3.450
+135614	Lysobacterales	order	1236	10	59	2.950
+204457	Sphingomonadales	order	28211	31	57	2.850
+204458	Caulobacterales	order	28211	1	54	2.700
+76892	Caulobacteraceae	family	204458	9	53	2.650
+1775411	Rhodanobacteraceae	family	135614	19	49	2.450
+1760	Actinomycetes	class	201174	2	45	2.250
+81440	unclassified Caulobacteraceae	no rank	76892	0	44	2.200
+1978230	Caulobacteraceae bacterium	species	81440	44	44	2.200
+1762	Mycobacteriaceae	family	85007	4	40	2.000
+85007	Mycobacteriales	order	1760	0	40	2.000
+335928	Xanthobacteraceae	family	356	7	39	1.950
+1763	Mycobacterium	genus	1762	33	36	1.800
+556257	Pseudolabrys	genus	335928	1	31	1.550
+75309	Rhodanobacter	genus	1775411	16	30	1.500
+1960880	Pseudolabrys sp.	species	2638514	30	30	1.500
+2638514	unclassified Pseudolabrys	no rank	556257	0	30	1.500
+976	Bacteroidota	phylum	68336	16	25	1.250
+68336	Bacteroidota/Chlorobiota group	clade	1783270	0	25	1.250
+1783270	FCB group	clade	3379134	0	25	1.250
+1497346	Thermoleophilia	class	201174	2	23	1.150
+1783257	PVC group	clade	3379134	0	23	1.150
+588673	Solirubrobacterales	order	1497346	0	21	1.050
+1363568	unclassified Solirubrobacterales	no rank	588673	2	21	1.050
+41294	Nitrobacteraceae	family	356	1	20	1.000
+203682	Planctomycetota	phylum	1783257	3	20	1.000
+374	Bradyrhizobium	genus	41294	4	19	0.950
+57723	Acidobacteriota	phylum	3379134	6	19	0.950
+1909295	Solirubrobacterales bacterium	species	1363568	19	19	0.950
+165695	Sphingobium	genus	3423717	7	17	0.850
+203683	Planctomycetia	class	203682	4	17	0.850
+3423717	Sphingobiaceae	family	204457	0	17	0.850
+376	Bradyrhizobium sp.	species	2631580	15	15	0.750
+2631580	unclassified Bradyrhizobium	no rank	374	0	15	0.750
+81	Hyphomicrobium	genus	45401	5	13	0.650
+45401	Hyphomicrobiaceae	family	356	0	13	0.650
+204432	Terriglobia	class	57723	2	13	0.650
+2691354	Pirellulales	order	203683	1	12	0.600
+2621553	unclassified Rhodanobacter	no rank	75309	3	11	0.550
+2715252	unclassified Pirellulales	no rank	2691354	0	11	0.550
+2715253	Pirellulales bacterium	species	2715252	11	11	0.550
+2611147	unclassified Sphingobium	no rank	165695	0	9	0.450
+1853228	Chitinophagia	class	976	0	8	0.400
+1853229	Chitinophagales	order	1853228	2	8	0.400
+1883446	Rhodanobacter sp.	species	2621553	8	8	0.400
+1912891	Sphingobium sp.	species	2611147	8	8	0.400
+2619925	unclassified Hyphomicrobium	no rank	81	1	8	0.400
+82	Hyphomicrobium sp.	species	2619925	7	7	0.350
+28216	Betaproteobacteria	class	1224	2	6	0.300
+204433	Terriglobales	order	204432	4	6	0.300
+41297	Sphingomonadaceae	family	204457	2	5	0.250
+81684	unclassified Pseudomonadota	no rank	1224	0	5	0.250
+1977087	Pseudomonadota bacterium	species	81684	5	5	0.250
+332160	Bryobacterales	order	204432	1	4	0.200
+563835	Chitinophagaceae	family	1853229	3	4	0.200
+74201	Verrucomicrobiota	phylum	1783257	0	3	0.150
+80840	Burkholderiales	order	28216	2	3	0.150
+1798711	Cyanobacteriota/Melainabacteria group	clade	1783272	1	3	0.150
+1962910	Bryobacteraceae	family	332160	0	3	0.150
+2212464	unclassified Bryobacteraceae	no rank	1962910	0	3	0.150
+2212468	Bryobacteraceae bacterium	species	2212464	3	3	0.150
+1785	Mycobacterium sp.	species	2642494	2	2	0.100
+2070	Pseudonocardiaceae	family	85010	1	2	0.100
+13687	Sphingomonas	genus	41297	0	2	0.100
+28214	Sphingomonas sp.	species	196159	2	2	0.100
+68287	Mesorhizobium	genus	69277	1	2	0.100
+69277	Phyllobacteriaceae	family	356	0	2	0.100
+85010	Pseudonocardiales	order	1760	0	2	0.100
+196159	unclassified Sphingomonas	no rank	13687	0	2	0.100
+203494	Verrucomicrobiia	class	74201	1	2	0.100
+1752188	unclassified Actinomycetota	no rank	201174	0	2	0.100
+1798710	Candidatus Melainabacteria	phylum	1798711	0	2	0.100
+1906152	Candidatus Obscuribacterales	order	1798710	0	2	0.100
+1962171	unclassified Chitinophagales	no rank	1853229	0	2	0.100
+2358454	unclassified Candidatus Obscuribacterales	no rank	1906152	0	2	0.100
+2364082	Candidatus Obscuribacterales bacterium	species	2358454	2	2	0.100
+2448779	Chitinophagales bacterium	species	1962171	2	2	0.100
+2642494	unclassified Mycobacterium	no rank	1763	0	2	0.100
+2689614	Steroidobacteraceae	family	3060226	0	2	0.100
+2689615	unclassified Steroidobacteraceae	no rank	2689614	0	2	0.100
+2689616	Steroidobacteraceae bacterium	species	2689615	2	2	0.100
+2823232	Allosphingosinicella	genus	3423713	0	2	0.100
+2823233	unclassified Allosphingosinicella	no rank	2823232	0	2	0.100
+2823234	Allosphingosinicella sp.	species	2823233	2	2	0.100
+2900548	Actinomycetota bacterium	species	1752188	2	2	0.100
+3060226	Steroidobacterales	order	1236	0	2	0.100
+3423713	Sphingomicrobiaceae	family	204457	0	2	0.100
+444	Legionellaceae	family	118969	0	1	0.050
+445	Legionella	genus	444	1	1	0.050
+1239	Bacillota	phylum	1783272	0	1	0.050
+1764	Mycobacterium avium	species	120793	1	1	0.050
+1847	Pseudonocardia	genus	2070	0	1	0.050
+2004	Streptosporangiaceae	family	85012	0	1	0.050
+2323	Bacteria incertae sedis	no rank	2	0	1	0.050
+2759	Eukaryota	domain	131567	0	1	0.050
+6072	Eumetazoa	clade	33208	0	1	0.050
+7711	Chordata	phylum	33511	0	1	0.050
+7742	Vertebrata	clade	89593	0	1	0.050
+7776	Gnathostomata	clade	7742	0	1	0.050
+7898	Actinopterygii	superclass	117571	0	1	0.050
+10239	Viruses	acellular root	1	1	1	0.050
+28105	Sinorhizobium	genus	227292	0	1	0.050
+32443	Teleostei	infraclass	41665	0	1	0.050
+33154	Opisthokonta	clade	2759	0	1	0.050
+33208	Metazoa	kingdom	33154	0	1	0.050
+33213	Bilateria	clade	6072	0	1	0.050
+33511	Deuterostomia	clade	33213	0	1	0.050
+33807	unclassified Alphaproteobacteria	no rank	28211	0	1	0.050
+33809	unclassified Betaproteobacteria	no rank	28216	0	1	0.050
+33811	unclassified Gammaproteobacteria	no rank	1236	0	1	0.050
+37452	unclassified Bacteroidota	no rank	976	0	1	0.050
+40117	Nitrospirota	phylum	3379134	1	1	0.050
+41292	unclassified Hyphomicrobiales	no rank	356	1	1	0.050
+41665	Neopterygii	subclass	186623	0	1	0.050
+60912	Pseudonocardia sp.	species	2619320	1	1	0.050
+69657	Hyphomonadaceae	family	2800060	0	1	0.050
+69658	unclassified Hyphomonadaceae	no rank	69657	0	1	0.050
+74152	Elusimicrobiota	phylum	3379134	0	1	0.050
+80864	Comamonadaceae	family	80840	1	1	0.050
+82115	Rhizobiaceae	family	356	0	1	0.050
+84992	Acidimicrobiia	class	201174	0	1	0.050
+84993	Acidimicrobiales	order	84992	1	1	0.050
+85012	Streptosporangiales	order	1760	0	1	0.050
+89593	Craniata	subphylum	7711	0	1	0.050
+112074	unclassified Acidobacteriaceae	no rank	204434	0	1	0.050
+114072	unclassified Streptosporangiaceae	no rank	2004	0	1	0.050
+117570	Teleostomi	clade	7776	0	1	0.050
+117571	Euteleostomi	clade	117570	0	1	0.050
+118969	Legionellales	order	1236	0	1	0.050
+119045	Methylobacteriaceae	family	356	0	1	0.050
+120793	Mycobacterium avium complex (MAC)	species group	1763	0	1	0.050
+123365	Neoteleostei	clade	1489388	0	1	0.050
+123366	Eurypterygia	clade	123365	0	1	0.050
+123367	Ctenosquamata	clade	123366	0	1	0.050
+123368	Acanthomorphata	clade	123367	0	1	0.050
+123369	Euacanthomorphacea	clade	123368	0	1	0.050
+165696	Novosphingobium	genus	41297	1	1	0.050
+182269	Aurantimonas	genus	255475	0	1	0.050
+182270	Aurantimonas coralicida	species	182269	1	1	0.050
+186623	Actinopteri	class	7898	0	1	0.050
+186625	Clupeocephala	clade	1489341	0	1	0.050
+186801	Clostridia	class	1239	0	1	0.050
+200940	Thermodesulfobacteriota	phylum	3379134	0	1	0.050
+204434	Acidobacteriaceae	family	204433	0	1	0.050
+204441	Rhodospirillales	order	28211	1	1	0.050
+213422	Geobacteraceae	family	3031668	1	1	0.050
+227292	Sinorhizobium/Ensifer group	no rank	82115	0	1	0.050
+255475	Aurantimonadaceae	family	356	0	1	0.050
+325217	unclassified Mesorhizobium	no rank	68287	0	1	0.050
+335929	Erythrobacteraceae	family	204457	0	1	0.050
+348841	unclassified Clostridia	no rank	186801	0	1	0.050
+363886	unclassified Xanthobacteraceae	no rank	335928	0	1	0.050
+417295	unclassified Verrucomicrobiota	no rank	74201	0	1	0.050
+418646	Rhodanobacter ginsengisoli	species	75309	1	1	0.050
+451299	unclassified Sphingomonadales	no rank	204457	0	1	0.050
+481447	unclassified Verrucomicrobiia	no rank	203494	0	1	0.050
+490572	Rhodanobacter panaciterrae	species	75309	1	1	0.050
+573133	unclassified Planctomycetia	no rank	203683	0	1	0.050
+633153	Rhodanobacter umsongensis	species	75309	1	1	0.050
+1287338	Mesorhizobium sp. LSJC285A00	species	325217	1	1	0.050
+1489341	Osteoglossocephalai	clade	32443	0	1	0.050
+1489388	Euteleosteomorpha	cohort	186625	0	1	0.050
+1489872	Percomorphaceae	clade	123369	1	1	0.050
+1566295	Sinorhizobium sp. NFACC03	species	2613772	1	1	0.050
+1706369	Cellvibrionales	order	1236	0	1	0.050
+1706375	Spongiibacteraceae	family	1706369	0	1	0.050
+1706431	unclassified Spongiibacteraceae	no rank	1706375	0	1	0.050
+1783234	Bacteria candidate phyla	clade	2323	0	1	0.050
+1783273	Patescibacteria group	clade	1783234	0	1	0.050
+1797919	unclassified Elusimicrobiota	no rank	74152	0	1	0.050
+1803467	unclassified Terriglobales	no rank	204433	0	1	0.050
+1891241	Betaproteobacteria bacterium	species	33809	1	1	0.050
+1898104	Bacteroidota bacterium	species	37452	1	1	0.050
+1913988	Alphaproteobacteria bacterium	species	33807	1	1	0.050
+1913989	Gammaproteobacteria bacterium	species	33811	1	1	0.050
+1948766	unclassified Patescibacteria group	no rank	1783273	0	1	0.050
+1978525	Sphingomonadales bacterium	species	451299	1	1	0.050
+2021379	Xanthobacteraceae bacterium	species	363886	1	1	0.050
+2026349	Enterovirga	genus	119045	0	1	0.050
+2026748	Hyphomonadaceae bacterium	species	69658	1	1	0.050
+2026793	Spongiibacteraceae bacterium	species	1706431	1	1	0.050
+2026799	Verrucomicrobiota bacterium	species	417295	1	1	0.050
+2030800	Elusimicrobiota bacterium	species	1797919	1	1	0.050
+2044939	Clostridia bacterium	species	348841	1	1	0.050
+2045098	Puia	genus	563835	0	1	0.050
+2045100	Puia sp.	species	2633835	1	1	0.050
+2052139	Patescibacteria group bacterium	species	1948766	1	1	0.050
+2052142	Acidobacteriaceae bacterium	species	112074	1	1	0.050
+2052181	Planctomycetia bacterium	species	573133	1	1	0.050
+2081523	Terriglobia bacterium	species	2169411	1	1	0.050
+2169411	unclassified Terriglobia	no rank	204432	0	1	0.050
+2282142	Terriglobales bacterium	species	1803467	1	1	0.050
+2339230	Streptosporangiaceae bacterium	species	114072	1	1	0.050
+2499141	Verrucomicrobiia bacterium	species	481447	1	1	0.050
+2613772	unclassified Sinorhizobium	no rank	28105	0	1	0.050
+2619320	unclassified Pseudonocardia	no rank	1847	0	1	0.050
+2633330	unclassified Enterovirga	no rank	2026349	0	1	0.050
+2633835	unclassified Puia	no rank	2045098	0	1	0.050
+2676755	Croceibacterium	genus	335929	0	1	0.050
+2676756	unclassified Croceibacterium	no rank	2676755	0	1	0.050
+2676757	Croceibacterium sp.	species	2676756	1	1	0.050
+2782607	Sphingobium nicotianae	species	165695	1	1	0.050
+2800060	Hyphomonadales	order	28211	0	1	0.050
+2818505	Myxococcota	phylum	3379134	1	1	0.050
+2940575	Sphingobium sp. B11D3B	species	2611147	1	1	0.050
+3031651	Desulfuromonadia	class	200940	0	1	0.050
+3031668	Geobacterales	order	3031651	0	1	0.050
+3273391	Enterovirga sp. GCM10030262	species	2633330	1	1	0.050
