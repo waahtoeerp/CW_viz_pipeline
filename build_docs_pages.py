@@ -101,14 +101,29 @@ def build_nav_docs(current_out_file):
 
 
 def build_nav(current_out_file):
+    # Paths are relative to the repo root, where the doc pages live. Each sample
+    # gets one dropdown entry per report type (same keys as the report builders).
     viz_dir = os.path.join(BASE, "viz-data")
+    meta_dir = os.path.join(BASE, "metagenomic-data")
+    tax_dir = os.path.join(BASE, "taxonomy-trees")
     nav_samples = []
     for s in KNOWN_SAMPLES:
-        html_file = f"{s}_snp_viz.html"
         nav_samples.append({
             "id": s,
-            "file": f"viz-data/{html_file}",
-            "ready": os.path.exists(os.path.join(viz_dir, html_file)),
+            "types": {
+                "snp": {
+                    "file": f"viz-data/{s}_snp_viz.html",
+                    "ready": os.path.exists(os.path.join(viz_dir, f"{s}_snp_viz.html")),
+                },
+                "metagenomic": {
+                    "file": f"metagenomic-data/{s}_metagenomic_viz.html",
+                    "ready": os.path.exists(os.path.join(meta_dir, f"{s}_metagenomic_viz.html")),
+                },
+                "taxonomy": {
+                    "file": f"taxonomy-trees/{s}.html",
+                    "ready": os.path.exists(os.path.join(tax_dir, f"{s}.html")),
+                },
+            },
         })
     return nav_samples, build_nav_docs(current_out_file)
 
@@ -221,19 +236,40 @@ footer.site-footer img { width: 273px; height: auto; opacity: 0.85; }
     home.href = 'index.html';
     home.textContent = 'Front page';
     wrap.appendChild(home);
+    function closeAllMenus() {
+      document.querySelectorAll('.ribbon-menu.open').forEach(function(m){ m.classList.remove('open'); });
+    }
+
+    const REPORT_TYPES = [['snp', 'SNP & Coverage'], ['metagenomic', 'Metagenomic Screening'], ['taxonomy', 'Taxonomic Tree']];
     data.nav_samples.forEach(function(s){
-      const a = document.createElement('a');
-      a.textContent = s.id;
-      if (s.ready) { a.href = s.file; } else { a.className = 'pending'; a.href = '#'; }
-      wrap.appendChild(a);
+      const box = document.createElement('div');
+      box.className = 'ribbon-sample';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ribbon-sample-btn';
+      btn.textContent = s.id;
+      const menu = document.createElement('div');
+      menu.className = 'ribbon-menu';
+      REPORT_TYPES.forEach(function(pair){
+        const info = s.types[pair[0]];
+        const a = document.createElement('a');
+        a.textContent = pair[1];
+        if (info.ready) { a.href = info.file; } else { a.className = 'pending'; a.href = '#'; }
+        menu.appendChild(a);
+      });
+      btn.addEventListener('click', function(evt){
+        evt.stopPropagation();
+        const wasOpen = menu.classList.contains('open');
+        closeAllMenus();
+        if (!wasOpen) menu.classList.add('open');
+      });
+      box.appendChild(btn);
+      box.appendChild(menu);
+      wrap.appendChild(box);
     });
     const divider = document.createElement('div');
     divider.className = 'ribbon-divider';
     wrap.appendChild(divider);
-
-    function closeAllMenus() {
-      document.querySelectorAll('.ribbon-menu.open').forEach(function(m){ m.classList.remove('open'); });
-    }
 
     data.nav_docs.forEach(function(d){
       if (d.menu) {

@@ -4,6 +4,30 @@
 <title>Taxonomic tree: CT600-007R0005</title>
 <style>
 body { margin: 0; background: #f2e9dc; color: #2a2118; font-family: Arial, Helvetica, sans-serif; }
+
+.site-ribbon { display: flex; align-items: center; gap: 20px; background: #ffffff;
+  border-bottom: 1px solid rgba(33,29,22,0.12); padding: 8px 24px; position: sticky; top: 0; z-index: 50; }
+.site-ribbon .ribbon-home { display: flex; align-items: center; }
+.site-ribbon .ribbon-home img { height: 32px; width: auto; display: block; }
+.site-ribbon .ribbon-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 15px; }
+.site-ribbon .ribbon-links > a { text-decoration: none; padding: 7px 15px; border-radius: 999px; color: #6b6459; }
+.site-ribbon .ribbon-links > a:hover { background: rgba(33,29,22,0.06); }
+.site-ribbon .ribbon-links > a.current { background: #fed95e; color: #4a3900; font-weight: bold; }
+.site-ribbon .ribbon-divider { width: 1px; align-self: stretch; background: rgba(33,29,22,0.12); margin: 4px 2px; }
+.ribbon-sample { position: relative; }
+.ribbon-sample-btn { font: inherit; font-size: 15px; cursor: pointer; border: none; background: none;
+  padding: 7px 15px; border-radius: 999px; color: #6b6459; }
+.ribbon-sample-btn:hover { background: rgba(33,29,22,0.06); }
+.ribbon-sample-btn.current { background: #fed95e; color: #4a3900; font-weight: bold; }
+.ribbon-menu { position: absolute; top: 100%; left: 0; margin-top: 4px; background: #ffffff;
+  border: 1px solid rgba(33,29,22,0.12); border-radius: 10px; box-shadow: 0 8px 24px rgba(33,29,22,0.14);
+  padding: 6px; min-width: 220px; z-index: 60; display: none; }
+.ribbon-menu.open { display: block; }
+.ribbon-menu a { display: block; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 14px; color: #2a2118; }
+.ribbon-menu a:hover { background: rgba(33,29,22,0.06); }
+.ribbon-menu a.current { font-weight: bold; color: #6b5300; background: color-mix(in srgb, #fed95e 30%, transparent); }
+.ribbon-menu a.pending { pointer-events: none; opacity: 0.5; }
+
 header { background: #ffffff; border-bottom: 3px solid #fed95e; padding: 16px 24px; }
 h1 { font-family: "Times New Roman", Times, serif; font-size: 24px; margin: 0 0 6px; font-weight: 700; }
 .meta { font-size: 13px; color: #5a4e40; line-height: 1.5; }
@@ -12,10 +36,9 @@ main { padding: 16px 24px 40px; }
 .legend { font-size: 12px; color: #5a4e40; margin: 0 0 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .note { font-size: 12px; color: #5a4e40; margin-top: 12px; line-height: 1.5; }
 a { color: #0b5394; }
-.back { font-size: 13px; margin-bottom: 6px; }
 </style></head><body>
+<nav class="site-ribbon"><a class="ribbon-home" href="../index.html" title="Front page"><img src="../theme/logo-compass.png" alt="The Coffee Wrecks — front page"></a><div class="ribbon-links"><a href="../index.html">Front page</a><div class="ribbon-sample"><button type="button" class="ribbon-sample-btn">CT600-007R0002</button><div class="ribbon-menu"><a href="../viz-data/CT600-007R0002_snp_viz.html">SNP &amp; Coverage</a><a href="#" class="pending">Metagenomic Screening</a><a href="../taxonomy-trees/CT600-007R0002.html">Taxonomic Tree</a></div></div><div class="ribbon-sample"><button type="button" class="ribbon-sample-btn">CT600-007R0003</button><div class="ribbon-menu"><a href="../viz-data/CT600-007R0003_snp_viz.html">SNP &amp; Coverage</a><a href="../metagenomic-data/CT600-007R0003_metagenomic_viz.html">Metagenomic Screening</a><a href="../taxonomy-trees/CT600-007R0003.html">Taxonomic Tree</a></div></div><div class="ribbon-sample"><button type="button" class="ribbon-sample-btn">CT600-007R0004</button><div class="ribbon-menu"><a href="../viz-data/CT600-007R0004_snp_viz.html">SNP &amp; Coverage</a><a href="../metagenomic-data/CT600-007R0004_metagenomic_viz.html">Metagenomic Screening</a><a href="../taxonomy-trees/CT600-007R0004.html">Taxonomic Tree</a></div></div><div class="ribbon-sample"><button type="button" class="ribbon-sample-btn current">CT600-007R0005</button><div class="ribbon-menu"><a href="../viz-data/CT600-007R0005_snp_viz.html">SNP &amp; Coverage</a><a href="#" class="pending">Metagenomic Screening</a><a href="../taxonomy-trees/CT600-007R0005.html" class="current">Taxonomic Tree</a></div></div><div class="ribbon-divider"></div><div class="ribbon-sample"><button type="button" class="ribbon-sample-btn">Report Guide</button><div class="ribbon-menu"><a href="../report-guide.html">Understanding the Sample Report</a><a href="../metagenomic-guide.html">Understanding Metagenomic Screening</a></div></div><div class="ribbon-sample"><button type="button" class="ribbon-sample-btn">Pipeline</button><div class="ribbon-menu"><a href="../pipeline.html">SNP Pipeline</a><a href="../metagenomic-pipeline.html">Metagenomic Pipeline</a></div></div><a href="../damage-signature.html">Damage Signature</a><a href="../theory.html">Theory</a><a href="../photos.html">Photos</a><a href="../file-chart.html">File Chart</a></div></nav>
 <header>
-<div class="back"><a href="../index.html">&larr; Front page</a></div>
 <h1>Taxonomic tree: CT600-007R0005</h1>
 <div class="meta">2,000 reads in FASTA &middot; 1,179 assigned &middot; 821 unassigned (no hit passing filters)</div>
 </header>
@@ -28,4 +51,24 @@ a { color: #0b5394; }
 49 taxa shown. BLASTx nr hits: bitscore &ge; 50, e-value &le; 0.01, within 10% of each read's best bitscore; each read assigned to the LCA of its hits. Counts use NCBI taxonomy; no MEGAN minimum-support filter applied.
 Download: <a href="CT600-007R0005.svg">CT600-007R0005.svg</a></p>
 </main>
+
+<script>
+(function(){
+  function closeAllMenus() {
+    document.querySelectorAll('.ribbon-menu.open').forEach(function(m){ m.classList.remove('open'); });
+  }
+  document.querySelectorAll('.ribbon-sample').forEach(function(box){
+    const btn = box.querySelector('.ribbon-sample-btn');
+    const menu = box.querySelector('.ribbon-menu');
+    btn.addEventListener('click', function(evt){
+      evt.stopPropagation();
+      const wasOpen = menu.classList.contains('open');
+      closeAllMenus();
+      if (!wasOpen) menu.classList.add('open');
+    });
+  });
+  document.addEventListener('click', closeAllMenus);
+})();
+</script>
+
 </body></html>

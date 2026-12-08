@@ -88,7 +88,7 @@ footer.site-footer img { width: 273px; height: auto; opacity: 0.85; }
   </footer>
 </div>
 
-<script type="application/json" id="page-data">{"markdown": "# Photos\n\n## Diving\n\n![Diver with a red torch in dark water](photos/web/diver-01.jpg)\n\n*Photo: Jorma Timonen*\n\n![Diving photo](photos/web/IMG_5422.jpg)\n\n![Diving photo](photos/web/IMG_5437.jpg)\n\n![Diving photo](photos/web/IMG_5449.jpg)\n\n![Diving photo](photos/web/a8620e1a-859f-4579-9de1-3ee720156e46.jpg)\n\n*Photo: Jesse Jokinen*\n", "nav_samples": [{"id": "CT600-007R0002", "file": "viz-data/CT600-007R0002_snp_viz.html", "ready": true}, {"id": "CT600-007R0003", "file": "viz-data/CT600-007R0003_snp_viz.html", "ready": true}, {"id": "CT600-007R0004", "file": "viz-data/CT600-007R0004_snp_viz.html", "ready": true}, {"id": "CT600-007R0005", "file": "viz-data/CT600-007R0005_snp_viz.html", "ready": true}], "nav_docs": [{"label": "Report Guide", "menu": [{"label": "Report Guide", "file": "report-guide.html", "current": false}, {"label": "Metagenomic Screening Guide", "file": "metagenomic-guide.html", "current": false}], "current": false}, {"label": "Pipeline", "menu": [{"label": "SNP Pipeline", "file": "pipeline.html", "current": false}, {"label": "Metagenomic Pipeline", "file": "metagenomic-pipeline.html", "current": false}], "current": false}, {"label": "Damage Signature", "file": "damage-signature.html", "current": false}, {"label": "Theory", "file": "theory.html", "current": false}, {"label": "Photos", "file": "photos.html", "current": true}, {"label": "File Chart", "file": "file-chart.html", "current": false}]}</script>
+<script type="application/json" id="page-data">{"markdown": "# Photos\n\n## Diving\n\n![Diver with a red torch in dark water](photos/web/diver-01.jpg)\n\n*Photo: Jorma Timonen*\n\n![Diving photo](photos/web/IMG_5422.jpg)\n\n![Diving photo](photos/web/IMG_5437.jpg)\n\n![Diving photo](photos/web/IMG_5449.jpg)\n\n![Diving photo](photos/web/a8620e1a-859f-4579-9de1-3ee720156e46.jpg)\n\n*Photo: Jesse Jokinen*\n", "nav_samples": [{"id": "CT600-007R0002", "types": {"snp": {"file": "viz-data/CT600-007R0002_snp_viz.html", "ready": true}, "metagenomic": {"file": "metagenomic-data/CT600-007R0002_metagenomic_viz.html", "ready": false}, "taxonomy": {"file": "taxonomy-trees/CT600-007R0002.html", "ready": true}}}, {"id": "CT600-007R0003", "types": {"snp": {"file": "viz-data/CT600-007R0003_snp_viz.html", "ready": true}, "metagenomic": {"file": "metagenomic-data/CT600-007R0003_metagenomic_viz.html", "ready": true}, "taxonomy": {"file": "taxonomy-trees/CT600-007R0003.html", "ready": true}}}, {"id": "CT600-007R0004", "types": {"snp": {"file": "viz-data/CT600-007R0004_snp_viz.html", "ready": true}, "metagenomic": {"file": "metagenomic-data/CT600-007R0004_metagenomic_viz.html", "ready": true}, "taxonomy": {"file": "taxonomy-trees/CT600-007R0004.html", "ready": true}}}, {"id": "CT600-007R0005", "types": {"snp": {"file": "viz-data/CT600-007R0005_snp_viz.html", "ready": true}, "metagenomic": {"file": "metagenomic-data/CT600-007R0005_metagenomic_viz.html", "ready": false}, "taxonomy": {"file": "taxonomy-trees/CT600-007R0005.html", "ready": true}}}], "nav_docs": [{"label": "Report Guide", "menu": [{"label": "Report Guide", "file": "report-guide.html", "current": false}, {"label": "Metagenomic Screening Guide", "file": "metagenomic-guide.html", "current": false}], "current": false}, {"label": "Pipeline", "menu": [{"label": "SNP Pipeline", "file": "pipeline.html", "current": false}, {"label": "Metagenomic Pipeline", "file": "metagenomic-pipeline.html", "current": false}], "current": false}, {"label": "Damage Signature", "file": "damage-signature.html", "current": false}, {"label": "Theory", "file": "theory.html", "current": false}, {"label": "Photos", "file": "photos.html", "current": true}, {"label": "File Chart", "file": "file-chart.html", "current": false}]}</script>
 <script src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>
@@ -101,19 +101,40 @@ footer.site-footer img { width: 273px; height: auto; opacity: 0.85; }
     home.href = 'index.html';
     home.textContent = 'Front page';
     wrap.appendChild(home);
+    function closeAllMenus() {
+      document.querySelectorAll('.ribbon-menu.open').forEach(function(m){ m.classList.remove('open'); });
+    }
+
+    const REPORT_TYPES = [['snp', 'SNP & Coverage'], ['metagenomic', 'Metagenomic Screening'], ['taxonomy', 'Taxonomic Tree']];
     data.nav_samples.forEach(function(s){
-      const a = document.createElement('a');
-      a.textContent = s.id;
-      if (s.ready) { a.href = s.file; } else { a.className = 'pending'; a.href = '#'; }
-      wrap.appendChild(a);
+      const box = document.createElement('div');
+      box.className = 'ribbon-sample';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ribbon-sample-btn';
+      btn.textContent = s.id;
+      const menu = document.createElement('div');
+      menu.className = 'ribbon-menu';
+      REPORT_TYPES.forEach(function(pair){
+        const info = s.types[pair[0]];
+        const a = document.createElement('a');
+        a.textContent = pair[1];
+        if (info.ready) { a.href = info.file; } else { a.className = 'pending'; a.href = '#'; }
+        menu.appendChild(a);
+      });
+      btn.addEventListener('click', function(evt){
+        evt.stopPropagation();
+        const wasOpen = menu.classList.contains('open');
+        closeAllMenus();
+        if (!wasOpen) menu.classList.add('open');
+      });
+      box.appendChild(btn);
+      box.appendChild(menu);
+      wrap.appendChild(box);
     });
     const divider = document.createElement('div');
     divider.className = 'ribbon-divider';
     wrap.appendChild(divider);
-
-    function closeAllMenus() {
-      document.querySelectorAll('.ribbon-menu.open').forEach(function(m){ m.classList.remove('open'); });
-    }
 
     data.nav_docs.forEach(function(d){
       if (d.menu) {

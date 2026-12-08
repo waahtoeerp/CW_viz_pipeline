@@ -168,6 +168,10 @@ def build_sample(sample, data_dir):
                     "file": f"{s}_metagenomic_viz.html",
                     "ready": os.path.exists(os.path.join(data_dir, f"{s}_kraken2_report.txt")),
                 },
+                "taxonomy": {
+                    "file": f"../taxonomy-trees/{s}.html",
+                    "ready": os.path.exists(os.path.join(os.path.dirname(viz_dir), "taxonomy-trees", f"{s}.html")),
+                },
             },
         })
     nav_docs = [
@@ -420,7 +424,7 @@ footer.site-footer img { width: 273px; height: auto; opacity: 0.85; }
     home.textContent = 'Front page';
     wrap.appendChild(home);
 
-    const REPORT_TYPES = [['snp', 'SNP & Coverage'], ['metagenomic', 'Metagenomic Screening']];
+    const REPORT_TYPES = [['snp', 'SNP & Coverage'], ['metagenomic', 'Metagenomic Screening'], ['taxonomy', 'Taxonomic Tree']];
 
     function closeAllMenus() {
       document.querySelectorAll('.ribbon-menu.open').forEach(function(m){ m.classList.remove('open'); });

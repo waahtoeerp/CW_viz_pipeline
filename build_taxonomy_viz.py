@@ -28,6 +28,8 @@ import json
 import math
 import os
 
+KNOWN_SAMPLES = ["CT600-007R0002", "CT600-007R0003", "CT600-007R0004", "CT600-007R0005"]
+
 # Brand tokens from theme/theme.json
 ACCENT = "#fed95e"
 BACKGROUND = "#f2e9dc"
@@ -234,6 +236,116 @@ def legend_svg(max_cum):
             f'font-size:12px;fill:#2a2118}}</style>{"".join(items)}</svg>')
 
 
+# Site ribbon, same markup and classes as index.html / the report builders.
+# Pages in taxonomy-trees/ link to the site root with "../".
+RIBBON_CSS = """
+.site-ribbon { display: flex; align-items: center; gap: 20px; background: #ffffff;
+  border-bottom: 1px solid rgba(33,29,22,0.12); padding: 8px 24px; position: sticky; top: 0; z-index: 50; }
+.site-ribbon .ribbon-home { display: flex; align-items: center; }
+.site-ribbon .ribbon-home img { height: 32px; width: auto; display: block; }
+.site-ribbon .ribbon-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 15px; }
+.site-ribbon .ribbon-links > a { text-decoration: none; padding: 7px 15px; border-radius: 999px; color: #6b6459; }
+.site-ribbon .ribbon-links > a:hover { background: rgba(33,29,22,0.06); }
+.site-ribbon .ribbon-links > a.current { background: #fed95e; color: #4a3900; font-weight: bold; }
+.site-ribbon .ribbon-divider { width: 1px; align-self: stretch; background: rgba(33,29,22,0.12); margin: 4px 2px; }
+.ribbon-sample { position: relative; }
+.ribbon-sample-btn { font: inherit; font-size: 15px; cursor: pointer; border: none; background: none;
+  padding: 7px 15px; border-radius: 999px; color: #6b6459; }
+.ribbon-sample-btn:hover { background: rgba(33,29,22,0.06); }
+.ribbon-sample-btn.current { background: #fed95e; color: #4a3900; font-weight: bold; }
+.ribbon-menu { position: absolute; top: 100%; left: 0; margin-top: 4px; background: #ffffff;
+  border: 1px solid rgba(33,29,22,0.12); border-radius: 10px; box-shadow: 0 8px 24px rgba(33,29,22,0.14);
+  padding: 6px; min-width: 220px; z-index: 60; display: none; }
+.ribbon-menu.open { display: block; }
+.ribbon-menu a { display: block; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 14px; color: #2a2118; }
+.ribbon-menu a:hover { background: rgba(33,29,22,0.06); }
+.ribbon-menu a.current { font-weight: bold; color: #6b5300; background: color-mix(in srgb, #fed95e 30%, transparent); }
+.ribbon-menu a.pending { pointer-events: none; opacity: 0.5; }
+"""
+
+RIBBON_JS = """
+<script>
+(function(){
+  function closeAllMenus() {
+    document.querySelectorAll('.ribbon-menu.open').forEach(function(m){ m.classList.remove('open'); });
+  }
+  document.querySelectorAll('.ribbon-sample').forEach(function(box){
+    const btn = box.querySelector('.ribbon-sample-btn');
+    const menu = box.querySelector('.ribbon-menu');
+    btn.addEventListener('click', function(evt){
+      evt.stopPropagation();
+      const wasOpen = menu.classList.contains('open');
+      closeAllMenus();
+      if (!wasOpen) menu.classList.add('open');
+    });
+  });
+  document.addEventListener('click', closeAllMenus);
+})();
+</script>
+"""
+
+DOC_LINKS = [
+    ("Report Guide", [("Understanding the Sample Report", "report-guide.html"),
+                      ("Understanding Metagenomic Screening", "metagenomic-guide.html")]),
+    ("Pipeline", [("SNP Pipeline", "pipeline.html"),
+                  ("Metagenomic Pipeline", "metagenomic-pipeline.html")]),
+]
+FLAT_LINKS = [("Damage Signature", "damage-signature.html"), ("Theory", "theory.html"),
+              ("Photos", "photos.html"), ("File Chart", "file-chart.html")]
+
+
+def ribbon_html(sample, site_root):
+    """Ribbon for one tree page. site_root is the repo root on disk, used to
+    mark menu entries whose target page does not exist yet as pending."""
+    def ready(rel):
+        return os.path.exists(os.path.join(site_root, rel))
+
+    sample_boxes = []
+    for s in KNOWN_SAMPLES:
+        items = [
+            ("SNP &amp; Coverage", f"viz-data/{s}_snp_viz.html"),
+            ("Metagenomic Screening", f"metagenomic-data/{s}_metagenomic_viz.html"),
+            ("Taxonomic Tree", f"taxonomy-trees/{s}.html"),
+        ]
+        links = []
+        for label, rel in items:
+            cls = []
+            if s == sample and label == "Taxonomic Tree":
+                cls.append("current")
+            if not ready(rel):
+                cls.append("pending")
+            href = "#" if "pending" in cls else f"../{rel}"
+            cls_attr = f' class="{" ".join(cls)}"' if cls else ""
+            links.append(f'<a href="{href}"{cls_attr}>{label}</a>')
+        btn_cls = "ribbon-sample-btn" + (" current" if s == sample else "")
+        sample_boxes.append(
+            f'<div class="ribbon-sample"><button type="button" class="{btn_cls}">{s}</button>'
+            f'<div class="ribbon-menu">{"".join(links)}</div></div>'
+        )
+
+    doc_boxes = []
+    for group, links_list in DOC_LINKS:
+        links = "".join(f'<a href="../{f}">{html.escape(label)}</a>' for label, f in links_list)
+        doc_boxes.append(
+            f'<div class="ribbon-sample"><button type="button" class="ribbon-sample-btn">{html.escape(group)}</button>'
+            f'<div class="ribbon-menu">{links}</div></div>'
+        )
+    flat = "".join(f'<a href="../{f}">{html.escape(label)}</a>' for label, f in FLAT_LINKS)
+
+    return (
+        '<nav class="site-ribbon">'
+        '<a class="ribbon-home" href="../index.html" title="Front page">'
+        '<img src="../theme/logo-compass.png" alt="The Coffee Wrecks — front page"></a>'
+        '<div class="ribbon-links">'
+        '<a href="../index.html">Front page</a>'
+        + "".join(sample_boxes)
+        + '<div class="ribbon-divider"></div>'
+        + "".join(doc_boxes)
+        + flat
+        + "</div></nav>"
+    )
+
+
 def build_sample(sample, data_dir, out_dir, min_reads):
     counts_path = os.path.join(data_dir, sample, "taxon_counts.tsv")
     summary_path = os.path.join(data_dir, sample, "summary.json")
@@ -258,12 +370,14 @@ def build_sample(sample, data_dir, out_dir, min_reads):
             f"{summary['unassigned_reads']:,} unassigned (no hit passing filters)")
     filt = (f"BLASTx nr hits: bitscore &ge; {summary['min_bitscore']:g}, e-value &le; {summary['max_evalue']:g}, "
             f"within {summary['top_percent']:g}% of each read's best bitscore; each read assigned to the LCA of its hits")
+    site_root = os.path.dirname(os.path.abspath(out_dir))
     doc = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taxonomic tree: {html.escape(sample)}</title>
 <style>
 body {{ margin: 0; background: {BACKGROUND}; color: #2a2118; font-family: Arial, Helvetica, sans-serif; }}
+{RIBBON_CSS}
 header {{ background: #ffffff; border-bottom: 3px solid {ACCENT}; padding: 16px 24px; }}
 h1 {{ font-family: "Times New Roman", Times, serif; font-size: 24px; margin: 0 0 6px; font-weight: 700; }}
 .meta {{ font-size: 13px; color: #5a4e40; line-height: 1.5; }}
@@ -272,10 +386,9 @@ main {{ padding: 16px 24px 40px; }}
 .legend {{ font-size: 12px; color: #5a4e40; margin: 0 0 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }}
 .note {{ font-size: 12px; color: #5a4e40; margin-top: 12px; line-height: 1.5; }}
 a {{ color: #0b5394; }}
-.back {{ font-size: 13px; margin-bottom: 6px; }}
 </style></head><body>
+{ribbon_html(sample, site_root)}
 <header>
-<div class="back"><a href="../index.html">&larr; Front page</a></div>
 <h1>Taxonomic tree: {html.escape(sample)}</h1>
 <div class="meta">{meta}</div>
 </header>
@@ -288,6 +401,7 @@ a {{ color: #0b5394; }}
 {shown} taxa shown. {filt}. Counts use NCBI taxonomy; no MEGAN minimum-support filter applied.
 Download: <a href="{html.escape(sample)}.svg">{html.escape(sample)}.svg</a></p>
 </main>
+{RIBBON_JS}
 </body></html>
 """
     with open(os.path.join(out_dir, f"{sample}.html"), "w", encoding="utf-8") as fh:
